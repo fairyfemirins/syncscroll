@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="text-center mb-4">SyncScroll Dashboard</h2>
+            
+            {% if active %}
+                <div class="social-hour-active text-center">
+                    <h3>🎉 Social Hour is OPEN!</h3>
+                    <p>You can access social media now. Enjoy your hour!</p>
+                </div>
+            {% else %}
+                <div class="social-hour-inactive text-center">
+                    <h3>⏳ Social Hour is CLOSED</h3>
+                    <p>Next social hour in: <span class="countdown">{{ time_until }}</span></p>
+                    <p>See you at {{ (now|datetime + time_until)|datetime('%H:%M %Z') }}!</p>
+                </div>
+            {% endif %}
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5>Settings</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/set_timezone">
+                        <div class="mb-3">
+                            <label for="timezone" class="form-label">Timezone</label>
+                            <select class="form-select" id="timezone" name="timezone">
+                                <option value="UTC" {% if timezone == 'UTC' %}selected{% endif %}>UTC</option>
+                                <option value="America/New_York" {% if timezone == 'America/New_York' %}selected{% endif %}>America/New_York</option>
+                                <option value="America/Chicago" {% if timezone == 'America/Chicago' %}selected{% endif %}>America/Chicago</option>
+                                <option value="America/Denver" {% if timezone == 'America/Denver' %}selected{% endif %}>America/Denver</option>
+                                <option value="America/Los_Angeles" {% if timezone == 'America/Los_Angeles' %}selected{% endif %}>America/Los_Angeles</option>
+                                <option value="Europe/London" {% if timezone == 'Europe/London' %}selected{% endif %}>Europe/London</option>
+                                <option value="Europe/Paris" {% if timezone == 'Europe/Paris' %}selected{% endif %}>Europe/Paris</option>
+                                <option value="Asia/Tokyo" {% if timezone == 'Asia/Tokyo' %}selected{% endif %}>Asia/Tokyo</option>
+                                <option value="Asia/Shanghai" {% if timezone == 'Asia/Shanghai' %}selected{% endif %}>Asia/Shanghai</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Timezone</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
