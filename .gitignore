@@ -1,0 +1,4 @@
+venv/
+syncscroll.db
+__pycache__/
+*.pyc
